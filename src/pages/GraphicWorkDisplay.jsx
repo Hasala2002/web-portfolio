@@ -38,7 +38,7 @@ const GraphicWorkDisplay = () => {
     <PageWrapper>
       <div className={styles.workPage}>
         <h1><Link to="/work">[Selected] Work</Link> &gt; Graphic Design</h1>
-        <div className={styles.notimp}>Cool stuff eh? (˃́ᗜ˂̀`)</div>
+        <div className={`kaomoji ${styles.notimp}`}>Cool stuff eh? (˃́ᗜ˂̀`)</div>
         <PhotoAlbum photos={photos} layout="rows" targetRowHeight={400}
           onClick={({ index }) => setIndex(index)} />
 

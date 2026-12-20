@@ -5,7 +5,7 @@ import HeroCardWrapper from './HeroCardWrapper';
 const Chat = () => {
   return (
     <HeroCardWrapper>
-        <header>
+        <div className={styles.header}>
             <div className={styles.profilePhoto}>
                 <div className={styles.online}></div>
             </div>
@@ -13,7 +13,7 @@ const Chat = () => {
                 <h3>John Smith</h3>
                 <span>+1 234 456 7890</span>
             </div>
-        </header>
+        </div>
         <div className={styles.chatBox}>
             <div className={styles.chatRecieve}>
                 <span>Jul 11</span>

@@ -1,4 +1,4 @@
-header{
+.header{
     width: 100%;
     height: 20%;
     display: flex;
@@ -8,8 +8,10 @@ header{
         aspect-ratio: 1/1;
         border-radius: 50px;
         position: relative;
-        background-image: url("https://avatars.githubusercontent.com/u/46789216?v=4");
+        background-image: url("/Media.jpg");
         background-size: cover;
+        // portrait photo: keep the face in the circle
+        background-position: center 18%;
         .online{
             position: absolute;
             width: 10px;

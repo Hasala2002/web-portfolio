@@ -20,11 +20,63 @@ import costa from "../img/work/costa.png";
 import primestar from "../img/work/primestar.png";
 import skylounge from "../img/work/skylounge.png";
 import koolkarni from "../img/work/koolkarni.png";
+import lablink from "../img/work/lablink.svg";
+import sightscreen from "../img/work/sightscreen.svg";
 
 export const WorkDB = {
   fullstack: {
     title: "Full Stack Projects",
     work: [
+      {
+        title: "Sightscreen",
+        img: sightscreen,
+        desc: "See the game clearly. Sightscreen is a multi-tenant live cricket scoring platform: cricket clubs subscribe, manage their teams and fixtures, and score matches live from a web console, while fans discover, pin and follow those matches in the mobile app with realtime updates and push notifications. It grew out of the single-match live score app I used to build for my school's annual cricket match, rebuilt from the ground up as a monorepo with one shared scoring engine.",
+        tags: ["typescript", "react", "react native", "fastify", "postgres", "redis"],
+        time: "Aug 2026 - present",
+      },
+      {
+        title: "Lab Automation Terminal",
+        img: lablink,
+        desc: "A custom software terminal for an oil analysis laboratory that integrates and automates multiple fuel oil testing devices over serial. It has its own authentication system and API integration for generating and uploading test reports, and runs on a small Python + React framework I put together for a modern, user-friendly UI.",
+        tags: ["python", "serial", "react"],
+        time: "Jul 2025",
+      },
+      {
+        title: "SkyLounge",
+        img: skylounge,
+        desc: "SkyLounge is a in-flight entertainment system built for the aviation industry which includes a multiple features targeted toward a premium user experience. It was built by a team of 4 for the TAMUHack 2025 hackathon",
+        tags: ["tauri", "typescript", "flask", "python", "react", "sqlite3"],
+        links: [
+          "https://devpost.com/software/american-airlines-in-flight-entertainment",
+          "https://github.com/Dynamic6448/tamuhack-2025",
+        ],
+        time: "Jan 2025",
+      },
+      {
+        title: "Arkē",
+        img: arke,
+        desc: "With Arkē Chat you can create your own disposable chatroom, invite other people to chat with you and not worry about anyone else snooping into your conversation. Messages are end-to-end encrypted with a custom architecture, and nothing is saved.",
+        tags: ["react", "web sockets", "express js"],
+        links: ["https://arkechat.live", "https://github.com/Hasala2002/arke"],
+        time: "Jun 2021 - present",
+      },
+      {
+        title: "BOM Live Score App",
+        img: bomlivescore,
+        desc: "With another partner, I built the 2021 new rendition of an yearly tradition to make a live scoreboard app for my school's annual cricket tournament. Though it was never released because of the pandemic (> _ <). I was also a junior developer in the 2020 rendition.",
+        tags: ["node js", "react native", "firebase"],
+        links: [
+          "https://play.google.com/store/apps/details?id=io.acicts.live.bom",
+        ],
+        time: "Mar 2021",
+      },
+      {
+        title: "Catalyst Fusion",
+        img: catalystfusion,
+        desc: "Zoom Clone I build specifically to be used as alternative in my LMS i built for an Hackathon, had a built in chatbox and basic video call features",
+        tags: ["node js", "ejs", "socket io", "peer js"],
+        time: "Jan 2021",
+      },
       {
         title: "Catalyst.LMS",
         img: catalyst,
@@ -42,47 +94,11 @@ export const WorkDB = {
         time: "Sep 2020",
       },
       {
-        title: "Catalyst Fusion",
-        img: catalystfusion,
-        desc: "Zoom Clone I build specifically to be used as alternative in my LMS i built for an Hackathon, had a built in chatbox and basic video call features",
-        tags: ["node js", "ejs", "socket io", "peer js"],
-        time: "Jan 2021",
-      },
-      {
-        title: "BOM Live Score App",
-        img: bomlivescore,
-        desc: "With another partner, I built the 2021 new rendition of an yearly tradition to make a live scoreboard app for my school's annual cricket tournament. Though it was never released because of the pandemic (> _ <). I was also a junior developer in the 2020 rendition.",
-        tags: ["node js", "react native", "firebase"],
-        links: [
-          "https://play.google.com/store/apps/details?id=io.acicts.live.bom",
-        ],
-        time: "Mar 2021",
-      },
-      {
         title: "Eve",
         img: eve,
         desc: "Eve is a event planning and sharing app I made for personal use, also as a learning project for React. Also included weather information via APIs",
         tags: ["node js", "react", "redux", "firebase"],
         time: "Jun 2020",
-      },
-      {
-        title: "Arkē",
-        img: arke,
-        desc: "With Arkē Chat you can create your own disposable chatroom, invite other people to chat with you and not worry about anyone else snooping into your conversation. Nothing is saved.",
-        tags: ["node js", "ejs", "socket io", "peer js"],
-        links: ["https://arkechat.live", "https://github.com/Hasala2002/arke"],
-        time: "Jun 2021 - present",
-      },
-      {
-        title: "SkyLounge",
-        img: skylounge,
-        desc: "SkyLounge is a in-flight entertainment system built for the aviation industry which includes a multiple features targeted toward a premium user experience. It was built by a team of 4 for the TAMUHack 2025 hackathon",
-        tags: ["tauri", "typescript", "flask", "python", "react", "sqlite3"],
-        links: [
-          "https://devpost.com/software/american-airlines-in-flight-entertainment",
-          "https://github.com/Dynamic6448/tamuhack-2025",
-        ],
-        time: "Jan 2025",
       },
     ],
   },
@@ -125,8 +141,8 @@ export const WorkDB = {
       {
         title: "Arkē",
         img: arke,
-        desc: "With Arkē Chat you can create your own disposable chatroom, invite other people to chat with you and not worry about anyone else snooping into your conversation. Nothing is saved.",
-        tags: ["node js", "ejs", "socket io", "peer js"],
+        desc: "With Arkē Chat you can create your own disposable chatroom, invite other people to chat with you and not worry about anyone else snooping into your conversation. Messages are end-to-end encrypted with a custom architecture, and nothing is saved.",
+        tags: ["react", "web sockets", "express js"],
         links: ["https://arkechat.live", "https://github.com/Hasala2002/arke"],
         time: "Jun 2021 - present",
       },
@@ -282,89 +298,132 @@ import flask from "../img/skills/flask.png";
 import ts from "../img/skills/ts.png";
 import turbo from "../img/skills/turbo.png";
 
-export const Skills = [
+import {
+  SiCplusplus,
+  SiCsharp,
+  SiDjango,
+  SiExpress,
+  SiThreedotjs,
+  SiPostgresql,
+  SiMongodb,
+  SiLinux,
+  SiGit,
+  SiWebrtc,
+} from "react-icons/si";
+import { FaJava, FaAws } from "react-icons/fa";
+import { TbApi, TbBrandOauth, TbSparkles } from "react-icons/tb";
+
+// A skill has either an `img` (the original hand-picked icons) or an
+// `Icon` component with a brand `color`.
+export const SkillGroups = [
   {
-    title: "HTML5",
-    img: html,
+    title: "Languages",
+    note: "the ones I think in",
+    skills: [
+      { title: "PYTHON", img: python },
+      { title: "JS/ES", img: js },
+      { title: "TYPESCRIPT", img: ts },
+      { title: "JAVA", Icon: FaJava, color: "#e76f00" },
+      { title: "C++", Icon: SiCplusplus, color: "#00599c" },
+      { title: "C#", Icon: SiCsharp, color: "#68217a" },
+      { title: "SQL/GRAPHQL", img: sql },
+      { title: "HTML5", img: html },
+      { title: "CSS3", img: css },
+      { title: "SASS", img: sass },
+    ],
   },
   {
-    title: "CSS3",
-    img: css,
+    title: "Frameworks & Libraries",
+    note: "the ones I build with",
+    skills: [
+      { title: "REACT", img: react },
+      { title: "NODE JS", img: node },
+      { title: "EXPRESS", Icon: SiExpress },
+      { title: "DJANGO", Icon: SiDjango, color: "#0c9d6c" },
+      { title: "FLASK", img: flask },
+      { title: "ASTRO", img: astro },
+      { title: "TURBO", img: turbo },
+      { title: "THREE JS", Icon: SiThreedotjs },
+      { title: "SOCKET IO", img: socket },
+      { title: "JQUERY", img: jquery },
+      { title: "GATSBY", img: gatsby },
+      { title: "PARCEL", img: parcel },
+    ],
   },
   {
-    title: "JS/ES",
-    img: js,
-  },
-  {
-    title: "TYPESCRIPT",
-    img: ts,
-  },
-  {
-    title: "JQUERY",
-    img: jquery,
-  },
-  {
-    title: "NODE JS",
-    img: node,
-  },
-  {
-    title: "SOCKET IO",
-    img: socket,
-  },
-  {
-    title: "REACT",
-    img: react,
-  },
-  {
-    title: "SASS",
-    img: sass,
-  },
-  {
-    title: "FIREBASE",
-    img: firebase,
-  },
-  {
-    title: "GITHUB",
-    img: github,
-  },
-  {
-    title: "FIGMA",
-    img: figma,
-  },
-  {
-    title: "GATSBY",
-    img: gatsby,
-  },
-  {
-    title: "PARCEL",
-    img: parcel,
-  },
-  {
-    title: "SQL/GRAPHQL",
-    img: sql,
-  },
-  {
-    title: "PYTHON",
-    img: python,
-  },
-  {
-    title: "FLASK",
-    img: flask,
-  },
-  {
-    title: "ASTRO",
-    img: astro,
-  },
-  {
-    title: "TURBO",
-    img: turbo,
-  },
-  {
-    title: "PHOTOSHOP",
-    img: photoshop,
-  },
-  {
-    title: "DIMENSIONS",
-    img: dimensions,
+    title: "Tools & Technologies",
+    note: "everything around the code",
+    skills: [
+      { title: "GIT", Icon: SiGit, color: "#f05032" },
+      { title: "GITHUB", img: github },
+      { title: "LINUX", Icon: SiLinux },
+      { title: "POSTGRES", Icon: SiPostgresql, color: "#4169e1" },
+      { title: "MONGODB", Icon: SiMongodb, color: "#47a248" },
+      { title: "FIREBASE", img: firebase },
+      { title: "AWS", Icon: FaAws, color: "#ff9900" },
+      { title: "REST APIS", Icon: TbApi, color: "#4285f4" },
+      { title: "OAUTH", Icon: TbBrandOauth },
+      { title: "WEBRTC", Icon: SiWebrtc, color: "#db4437" },
+      { title: "FIGMA", img: figma },
+      { title: "PHOTOSHOP", img: photoshop },
+      { title: "DIMENSIONS", img: dimensions },
+      { title: "CLAUDE", Icon: TbSparkles, color: "#d97757" },
+    ],
   },
 ];
+
+// ---- About page ----
+export const Journey = [
+  {
+    time: "2024 - 2026",
+    title: "University of Houston",
+    role: "B.S. in Computer Information Systems",
+    note: "Summa Cum Laude",
+    place: "Houston, Texas",
+  },
+  {
+    time: "2022 - 2024",
+    title: "Houston Community College",
+    role: "A.A. in Computer Information Systems",
+    note: "Highest Honors",
+    place: "Houston, Texas",
+  },
+  {
+    time: "2018 - 2022",
+    title: "Freelance Web Developer",
+    role: "Self employed",
+    note: "A fuel lab automation terminal with DHL & FedEx shipment tracking, a social app for the regional Leo Club (306 C2), and a bunch of company websites.",
+    place: "Colombo, Sri Lanka",
+  },
+  {
+    time: "2018 - 2022",
+    title: "BPI Cybernetics",
+    role: "Junior Developer / Graphic Designer",
+    note: "Company website, social media content, and internal demo tools for marketing and sales.",
+    place: "Colombo, Sri Lanka",
+  },
+  {
+    time: "2016 - 2021",
+    title: "Ananda College ICT Society",
+    role: "Member, then President (2020 - 2021)",
+    note: "Main developer of the cricket live score app for 3 years, built the prize giving control panel, taught programming to younger students, and led a board of 20+.",
+    place: "Colombo, Sri Lanka",
+  },
+];
+
+export const Wins = [
+  {
+    place: "1st",
+    title: "UH Cloudathon 2025",
+    note: "Cybersecurity track, hosted by Confluent",
+  },
+  {
+    place: "1st",
+    title: "HCC Hackathon 2023",
+    note: "Computer Science Association, Houston Community College",
+  },
+];
+
+// ---- Home page ----
+const pick = (title) => WorkDB.fullstack.work.find((w) => w.title === title);
+export const Featured = ["Sightscreen", "Lab Automation Terminal", "Arkē"].map(pick);

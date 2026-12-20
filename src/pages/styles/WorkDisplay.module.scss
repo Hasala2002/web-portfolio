@@ -1,8 +1,10 @@
 .workPage{
     width: 100%;
-    padding: 0 50px 100px 50px;
+    padding: 0 50px 60px 50px;
     h1{
         font-size: 2.25em;
+        letter-spacing: -0.02em;
+        margin-bottom: 10px;
         a{
             text-decoration: none;
             position: relative;
@@ -15,139 +17,161 @@
                 display: block;
                 width: 100%;
                 height: 4px;
+                border-radius: 4px;
                 background-color: var(--main-font-color);
             }
         }
-        margin-bottom: 10px;
     }
     div.notimp{
         margin-top: 20px;
-        opacity: 0.5;
     }
     .work{
         display: flex;
-        .workGridOpen{
-            max-width: 300px;
-            flex-direction: column;
-            flex-wrap: unset;
-            gap: 10px;
-        }        
+        align-items: flex-start;
+
         .workGrid{
-            transition: width 0.25s cubic-bezier(0.995, -0.265, 0.855, 0.505);
             width: 100%;
-            // height: fit-content;
-            margin-top: 50px;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 40px;
-            .workBoxOpen{
+            margin-top: 44px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 32px;
+
+            .workCard{
                 width: 100%;
-            }
-            .workBox{
+                height: 100%;
+                background-color: var(--mid-bg-color);
+                border: 1px solid var(--line);
+                border-radius: var(--radius);
+                box-shadow: var(--shadow-sm);
+                padding: 18px;
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+                cursor: pointer;
+                transition: transform .25s ease, box-shadow .25s ease;
 
-                // width: 100%;
-
-                .workCard{
+                &:hover{
+                    transform: translateY(-4px) rotate(-0.4deg);
+                    box-shadow: var(--shadow-md);
+                }
+                span{
+                    font-size: 1.25em;
+                    font-weight: bold;
+                }
+                .workPreview{
                     width: 100%;
-                    height: 100%;
-                    // background-color: #fff;
-                    background-color: var(--mid-bg-color);
-                    border-radius: 20px;
-                    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.25);
-                    // border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-                    padding: 20px;
-                    display: flex;
-                    flex-direction: column;
-                    gap: 10px;
-                    cursor: pointer;
-                    transition: .25s ease;
-
-                    // max-height: 70px;
-
-                    &:hover{
-                        transform: scale(1.01);
-                    }
-                    span{
-                        font-size: 1.25em;
-                        font-weight: bold;
-                    }
-                    .workPreview{
-                        width: 100%;
-                        min-width: 300px;
-                        min-height: 180px;
-                        flex: 1;
-                        border-radius: 20px;
-                        background-size: cover;
-                        background-repeat: no-repeat;
-                        background-position: center;
-
-                        // display: none;
-                    }
-    
-                    .workPreview[data-id="fullstack"]{
-                        background-image: url(../../img/fullstackprvw.png);
-                    }
-                    .workPreview[data-id="uiux"]{
-                        background-image: url(../../img/uiuxprvw.png);
-                    }
-                    .workPreview[data-id="webtools"]{
-                        background-image: url(../../img/webtoolsprvw.png);
-                    }
-                    .workPreview[data-id="freelance"]{
-                        background-image: url(../../img/freelanceprvw.png);
-                    }
+                    min-height: 180px;
+                    flex: 1;
+                    border-radius: 14px;
+                    background-size: cover;
+                    background-repeat: no-repeat;
+                    background-position: center;
                 }
-                .workCardOpen{
-                    background-color: unset;
-                    border-radius: unset;
-                    box-shadow: unset;
-                    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-                    max-height: 70px;
-                    .workPreview{
-                        display: none;
+
+                // projects that don't have a screenshot (yet)
+                .noImg{
+                    display: flex;
+                    align-items: flex-end;
+                    padding: 16px;
+                    background: #111419 radial-gradient(circle at 85% 15%, rgba(15, 157, 88, 0.45), transparent 55%);
+                    span{
+                        font-family: var(--mono);
+                        font-size: .85em;
+                        font-weight: 400;
+                        color: #c8f7dc;
                     }
                 }
             }
+
+            // list mode: a project is open, the grid becomes a slim index
+            .workCardOpen{
+                background-color: unset;
+                border: none;
+                border-bottom: 1px solid var(--line);
+                border-radius: unset;
+                box-shadow: unset;
+                padding: 14px 4px;
+                span{
+                    font-size: 1.05em;
+                }
+                &:hover{
+                    transform: translateX(4px);
+                    box-shadow: unset;
+                }
+                .workPreview{
+                    display: none;
+                }
+            }
+        }
+
+        .workGridOpen{
+            width: 280px;
+            min-width: 280px;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            position: sticky;
+            top: 120px;
         }
 
         .workPreviewSection{
             flex: 1;
-            margin-top: 50px;
-            padding: 0 50px;
+            min-width: 0;
+            margin-top: 44px;
+            margin-left: 40px;
+            padding: 32px;
             display: none;
             flex-direction: column;
-            opacity:0;
-            transition-delay: 0.25s;
-            transition: opacity 0.25s cubic-bezier(0.995, -0.265, 0.855, 0.505);
+            background-color: var(--mid-bg-color);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
         }
 
         .workPreviewSectionOpen{
             display: flex;
-            opacity: 1;
+            animation: reveal .3s ease both;
         }
     }
-    
 }
 
+@keyframes reveal{
+    from{
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
 
 @media screen and (max-width: 820px) {
-    .workGrid{
-        justify-content: center;
-    }
-    .workGridOpen{
-        display: none !important;
-    }
-    .workPreviewSection{
-        padding: 0px !important;
-    }
     .workPage{
-        padding: 0 50px 100px 50px;
-        .workBox{
-            min-width: 290px !important;
-            .workPreview{
-                min-width: unset !important;
+        padding: 0 25px 60px 25px;
+        h1{
+            font-size: 1.75em;
+            line-height: 1.5;
+        }
+        .work{
+            .workGrid{
+                grid-template-columns: 1fr;
+            }
+            .workGridOpen{
+                display: none;
+            }
+            .workPreviewSection{
+                margin-left: 0;
+                padding: 22px;
             }
         }
     }
 }
 
+.workBox{
+    min-width: 0;
+}
+
+.workBoxOpen{
+    width: 100%;
+}
