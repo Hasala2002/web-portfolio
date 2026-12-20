@@ -1,8 +1,9 @@
 .workPage{
     width: 100%;
-    padding: 0 50px 100px 50px;
+    padding: 0 50px 60px 50px;
     h1{
-        font-size: 2.5em;
+        font-size: 2.25em;
+        letter-spacing: -0.02em;
         margin-bottom: 50px;
         a{
             text-decoration: none;
@@ -22,8 +23,7 @@
         margin-bottom: 10px;
     }
     div.notimp{
-        margin: 20px 0;
-        opacity: 0.5;
+        margin: 20px 0 36px;
     }
 
     .workGrid{

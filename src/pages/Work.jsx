@@ -1,55 +1,40 @@
 import styles from './styles/Work.module.scss'
 import PageWrapper from '../utilities/PageWrapper'
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
+import { TbArrowUpRight } from "react-icons/tb";
+import { WorkDB } from '../utilities/Data.js'
+import { photos } from '../img/graphic/photos';
+
+const categories = [
+  { id: "fullstack", title: "Full Stack Projects" },
+  { id: "uiux", title: "UI/UX Designs" },
+  { id: "webtools", title: "Web Tools" },
+  { id: "freelance", title: "Freelance Projects" },
+  { id: "graphicdesign", title: "Graphic Design" },
+]
+
+const countFor = (id) =>
+  id === "graphicdesign" ? `${photos.length} pieces` : `${WorkDB[id].work.length} projects`
 
 const Work = () => {
-
-  const navigate = useNavigate()
-
-  function handleClick(path){
-    navigate(`/work/${path}`)
-  }
-
   return (
     <PageWrapper>
         <div className={styles.workPage}>
             <h1>[Selected] Work</h1>
-            <div className={styles.notimp}>I work sometimes (*˘︶˘*)</div>
+            <div className="kaomoji">I work sometimes (*˘︶˘*)</div>
             <div className={styles.workGrid}>
-                <div className={styles.workBox}>
-                    <div className={styles.workCard} onClick={()=>{handleClick("fullstack")}}>
-                        <span>Full Stack Projects</span>
-                        <div data-id="fullstack" className={styles.workPreview}>
+                {categories.map(category => (
+                    <Link to={`/work/${category.id}`} className={styles.workCard} key={category.id}>
+                        <div className={styles.workCardHead}>
+                            <span>{category.title}</span>
+                            <span className="label">{countFor(category.id)} <TbArrowUpRight /></span>
                         </div>
-                    </div>
-                </div>
-                <div className={styles.workBox}>
-                    <div className={styles.workCard} onClick={()=>{handleClick("uiux")}}>
-                        <span>UI/UX Designs</span>
-                        <div data-id="uiux" className={styles.workPreview}></div>
-                    </div>
-                </div>
-                <div className={styles.workBox}>
-                    <div className={styles.workCard} onClick={()=>{handleClick("webtools")}}>
-                        <span>Web Tools</span>
-                        <div data-id="webtools" className={styles.workPreview}></div>
-                    </div>
-                </div>
-                <div className={styles.workBox}>
-                    <div className={styles.workCard} onClick={()=>{handleClick("freelance")}}>
-                        <span>Freelance Projects</span>
-                        <div data-id="freelance" className={styles.workPreview}></div>
-                    </div>
-                </div>
-                <div className={styles.workBox}>
-                    <div className={styles.workCard} onClick={()=>{handleClick("graphicdesign")}}>
-                        <span>Graphic Design</span>
-                        <div data-id="graphicdesign" className={styles.workPreview}></div>
-                    </div>
-                </div>
+                        <div data-id={category.id} className={styles.workPreview}></div>
+                    </Link>
+                ))}
             </div>
         </div>
-        </PageWrapper>
+    </PageWrapper>
   )
 }
 

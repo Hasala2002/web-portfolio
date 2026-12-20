@@ -23,7 +23,7 @@ const WorkDisplay = () => {
     
         setWorkTitle(WorkDB[`${workType}`].title)
         setWorkList(WorkDB[`${workType}`].work)
-    },[])
+    },[workType])
 
 
 
@@ -31,7 +31,7 @@ const WorkDisplay = () => {
     <PageWrapper>
         <div className={styles.workPage}>
             <h1><Link to="/work">[Selected] Work</Link> &gt; {workTitle}</h1>
-            <div className={styles.notimp}>Cool stuff eh? (˃́ᗜ˂̀`)</div>
+            <div className={`kaomoji ${styles.notimp}`}>Cool stuff eh? (˃́ᗜ˂̀`)</div>
             <div className={styles.work}>
             <div className={`${styles.workGrid} ${selectedWork ? styles.workGridOpen : ''}`}>
                 {
@@ -43,8 +43,10 @@ const WorkDisplay = () => {
                                 }} className={`${styles.workBox} ${selectedWork ? styles.workBoxOpen : ''}`} key={work.title}>
                                 <div className={`${styles.workCard} ${selectedWork ? styles.workCardOpen : ''}`}>
                                     <span>{work.title}</span>
-                                    <div style={{backgroundImage: `url(${work.img})`}} className={styles.workPreview}>
-                                    </div>
+                                    {work.img
+                                        ? <div style={{backgroundImage: `url(${work.img})`}} className={styles.workPreview}></div>
+                                        : <div className={`${styles.workPreview} ${styles.noImg}`}><span>&gt;_ {work.title.toLowerCase()}</span></div>
+                                    }
                                 </div>
                             </div> 
                         )

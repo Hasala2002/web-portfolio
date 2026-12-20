@@ -4,7 +4,25 @@
     <meta charset="UTF-8" />
     <link rel="icon" href="./favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Web Portfolio</title>
+    <meta
+      name="description"
+      content="Hasala Heiyanthuduwa - full stack developer, UI & UX designer, and in general, a nerd."
+    />
+    <meta name="theme-color" content="#f3f6fd" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap"
+      rel="stylesheet"
+    />
+    <title>Hasala Heiyanthuduwa | Portfolio</title>
+    <script>
+      // Apply the saved theme before first paint so dark mode doesn't flash.
+      try {
+        var t = localStorage.getItem("theme");
+        if (t) document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

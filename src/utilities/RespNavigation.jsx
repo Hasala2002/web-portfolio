@@ -1,6 +1,6 @@
 import React from 'react'
 import { TbChevronsRight } from 'react-icons/tb'
-import { Link, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 
 const RespNavigation = ({navState,setNavState}) => {
 
@@ -13,19 +13,19 @@ const RespNavigation = ({navState,setNavState}) => {
 
   return (
     <div className={`respNav ${navState ? 'open' : ''}`}>
-      <div className="respNavToggleButton" onClick={()=>{setNavState(false)}}>
-        <TbChevronsRight /> 
-      </div>
+      <button type="button" aria-label="Close menu" className="respNavToggleButton" onClick={()=>{setNavState(false)}}>
+        <TbChevronsRight />
+      </button>
     <div className="links">
-      <div onClick={()=>handleLink("/")}>Home</div>
-      <div>•</div>
-      <div onClick={()=>handleLink("/work")}>Work</div>
-      <div>•</div>
-      <div onClick={()=>handleLink("/skills")}>Skills</div>
-      <div>•</div>
-      <div onClick={()=>handleLink("/about")}>About</div>
-      <div>•</div>
-      <div onClick={()=>handleLink("/contact")}>Contact</div>
+      <button type="button" onClick={()=>handleLink("/")}>Home</button>
+      <div aria-hidden="true">•</div>
+      <button type="button" onClick={()=>handleLink("/work")}>Work</button>
+      <div aria-hidden="true">•</div>
+      <button type="button" onClick={()=>handleLink("/skills")}>Skills</button>
+      <div aria-hidden="true">•</div>
+      <button type="button" onClick={()=>handleLink("/about")}>About</button>
+      <div aria-hidden="true">•</div>
+      <button type="button" onClick={()=>handleLink("/contact")}>Contact</button>
       </div>
     </div>
   )

@@ -1,6 +1,5 @@
 import React from "react";
 import styles from "./styles/WorkPreview.module.scss";
-import img from "../img/work/catalyst.png";
 import { IoCloseCircle } from "react-icons/io5";
 
 const tagColors = {
@@ -26,6 +25,14 @@ const tagColors = {
   ["typescript"]: "#377cc8",
   ["flask"]: "#080808",
   ["python"]: "#3d74a3",
+  ["serial"]: "#5f6368",
+  ["fastify"]: "#1e1e1e",
+  ["postgres"]: "#336791",
+  ["redis"]: "#d82c20",
+  ["web sockets"]: "#DB4437",
+  ["express js"]: "#1e1e1e",
+  ["sass"]: "#E3056C",
+  ["sqlite3"]: "#0f80cc",
 };
 
 const WorkPreview = ({ work, setWork }) => {
@@ -42,18 +49,19 @@ const WorkPreview = ({ work, setWork }) => {
           <IoCloseCircle />
         </div>
       </div>
-      <img className={styles.articleImg} src={work.img} alt="Work" />
+      {work.img && (
+        <img className={styles.articleImg} src={work.img} alt={work.title} />
+      )}
       <span className={styles.title}>description</span>
-      <p>{work.desc}</p>
-      <p>
-        <i>{work.time}</i>
-      </p>
+      <p className={styles.text}>{work.desc}</p>
+      <p className={`${styles.text} ${styles.time}`}>{work.time}</p>
       <span className={styles.title}>technologies used</span>
       <div className={styles.tags}>
         {work.tags &&
           work.tags.map((tag) => {
             return (
               <div
+                key={tag}
                 style={{ backgroundColor: tagColors[`${tag}`] }}
                 className={styles.tag}
               >
@@ -67,8 +75,14 @@ const WorkPreview = ({ work, setWork }) => {
           <span className={styles.title}>useful links</span>
           {work.links.map((link) => {
             return (
-              <a className={styles.linkForWork} href={link} target="_blank">
-                {link}
+              <a
+                key={link}
+                className={styles.linkForWork}
+                href={link}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {link.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}
               </a>
             );
           })}
